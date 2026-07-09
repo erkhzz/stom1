@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dental Clinic - Премиум Стоматология</title>
+    <!-- Inter қаріпі және Иконкалар -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* НЕГІЗГІ ТҮСТЕР МЕН АЙНЫМАЛЫЛАР */
+        :root {
+            --primary: #2563EB; 
+            --primary-light: #EFF6FF;
+            --accent: #F59E0B; 
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --white: #FFFFFF;
+            --bg-color: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent; /* Мобильді басу эффектісін алып тастау */
+        }
+
+        html, body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* ҚАЛҚЫМАЛЫ НАВИГАЦИЯ */
+        header {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1000px;
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.1);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Үлкен экрандағы мәзір */
+        .desktop-nav {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .desktop-nav li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .desktop-nav li a:hover {
+            color: var(--primary);
+        }
+
+        .phone-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Мобильді мәзір түймесі (бастапқыда жасырылған) */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Мобильді мәзір терезесі */
+        .mobile-menu {
+            position: fixed;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none; /* JS арқылы қосылады */
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+            text-align: center;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* БАСТЫ ЭКРАН */
+        .hero {
+            padding: 160px 5% 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-text { 
+            width: 100%; 
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem); 
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-text p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-gray);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .benefits {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap; /* Симаса келесі жолға түседі */
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .benefit-item i { color: var(--accent); }
+
+        /* СЕКЦИЯЛАРДЫҢ ОРТАҚ СТИЛІ */
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        /* ДӘРІГЕРЛЕР */
+        .doctors-section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .doctor-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .doctor-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .doctor-img {
+            flex: 1;
+            height: 350px;
+            width: 100%;
+            background: #cbd5e1;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doctor-img i {
+            font-size: 80px;
+            color: var(--white);
+        }
+
+        .doctor-info { flex: 1; }
+        .doctor-info h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 5px; }
+        .doctor-info .spec { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; }
+        .doctor-info p { color: var(--text-gray); line-height: 1.6; margin-bottom: 15px; }
+
+        /* ҚЫЗМЕТТЕР (БАҒАЛАР) */
+        .services-section {
+            background: var(--white);
+            padding: 70px 5%;
+        }
+
+        .price-menu {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 24px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .price-item::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            border-bottom: 2px dotted #CBD5E1;
+            z-index: 1;
+        }
+
+        .service-name, .service-cost {
+            background: var(--bg-color);
+            z-index: 2;
+        }
+
+        .service-name { padding-right: 15px; font-weight: 600; font-size: 1.1rem; }
+        .service-name span { display: block; font-size: 0.85rem; color: var(--text-gray); font-weight: 400; margin-top: 5px; }
+        .service-cost { padding-left: 15px; font-weight: 700; color: var(--primary); font-size: 1.1rem; white-space: nowrap; }
+
+        /* БАЙЛАНЫС */
+        .contact-strip {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 50px 5%;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .contact-block i {
+            font-size: 24px;
+            color: var(--primary);
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .contact-block h4 { font-size: 1.1rem; margin-bottom: 3px; }
+        .contact-block p { color: #94A3B8; font-size: 0.95rem; }
+
+        /* АНИМАЦИЯЛАР */
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .slide-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* === МОБИЛЬДІ ҚҰРЫЛҒЫЛАРҒА АРНАЛҒАН CSS (Медиа сұраулар) === */
+        @media (max-width: 900px) {
+            /* Басты экран */
+            .hero { padding-top: 130px; }
+            
+            /* Дәрігерлер */
+            .doctor-row, .doctor-row:nth-child(even) {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .doctor-img { height: 280px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Навигация */
+            .desktop-nav { display: none; }
+            .menu-toggle { display: block; }
+            .phone-btn span { display: none; } /* Тек иконка қалады */
+            .phone-btn { padding: 10px 14px; }
+            header { padding: 10px 15px; width: 92%; }
+
+            /* Бағалар */
+            .price-menu { padding: 25px 15px; }
+            .price-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #E2E8F0;
+            }
+            .price-item::before { display: none; } /* Нүктелі сызықты алып тастаймыз */
+            .service-name { padding-right: 0; }
+            .service-cost { padding-left: 0; font-size: 1.2rem; }
+
+            /* Байланыс */
+            .contact-strip { flex-direction: column; align-items: flex-start; padding: 40px 5%; }
+            .contact-block { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-tooth"></i> Dental Clinic
+        </div>
+        
+        <!-- Компьютерге арналған мәзір -->
+        <ul class="desktop-nav">
+            <li><a href="#about">Клиника жайлы</a></li>
+            <li><a href="#doctors">Мамандар</a></li>
+            <li><a href="#services">Бағалар</a></li>
+        </ul>
+
+        <a href="tel:+77270000000" class="phone-btn">
+            <i class="fa-solid fa-phone"></i>
+            <span>+7 (727) 000-00-00</span>
+        </a>
+
+        <!-- Смартфонға арналған батырма -->
+        <button class="menu-toggle" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Мобильді мәзір блогы -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" class="menu-link">Клиника жайлы</a>
+        <a href="#doctors" class="menu-link">Мамандар</a>
+        <a href="#services" class="menu-link">Бағалар</a>
+    </div>
+
+    <!-- Басты экран -->
+    <section class="hero" id="about">
+        <div class="hero-text slide-up">
+            <h1>Кәсіби стоматология, <br>сіздің сеніміңіз.</h1>
+            <p>Біздің клиника әлемдік стандарттарға сай жабдықталған. Тәжірибелі дәрігерлер саулығыңызға кепілдік береді.</p>
+            <div class="benefits">
+                <div class="benefit-item"><i class="fa-solid fa-shield-halved"></i> 100% Қауіпсіздік</div>
+                <div class="benefit-item"><i class="fa-solid fa-face-smile"></i> Ауырсынусыз</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Дәрігерлер -->
+    <section id="doctors" class="doctors-section">
+        <h2 class="section-title slide-up">Біздің Мамандар</h2>
+        
+        <div class="doctor-row slide-up">
+            <div class="doctor-img">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div class="doctor-info">
+                <h3>Ермеков Асхат</h3>
+                <div class="spec">Бас дәрігер, Хирург-Имплантолог</div>
+                <p>15 жылдан астам тәжірибесі бар жоғары санатты маман. 5000-нан астам сәтті имплантация отасын жасаған.</p>
+                <p><i class="fa-regular fa-calendar-check" style="color: var(--primary);"></i> Жұмыс күндері: Дс-Жм</p>
+            </div>
+        </div>
+
+        <div class="doctor-row slide-up">
+            <div class="doctor-img">
+                <i class="fa-solid fa-user-nurse"></i>
+            </div>
+            <div class="doctor-info">
+                <h3>Қасымова Әйгерім</h3>
+                <div class="spec">Дәрігер-ортодонт</div>
+                <p>Балалар мен ересектердің тіс қатарын қисаюын түзететін маман. Элайнерлер мен брекет-жүйелерімен жұмыс істейді.</p>
+                <p><i class="fa-regular fa-calendar-check" style="color: var(--primary);"></i> Жұмыс күндері: Сс-Сб</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Қызметтер мен Бағалар -->
+    <section id="services" class="services-section">
+        <h2 class="section-title slide-up">Қызметтер және Бағалар</h2>
+        
+        <div class="price-menu slide-up">
+            <div class="price-item">
+                <div class="service-name">
+                    Бастапқы консультация
+                    <span>Тексеру, рентген, емдеу жоспары</span>
+                </div>
+                <div class="service-cost">Тегін</div>
+            </div>
+            <div class="price-item">
+                <div class="service-name">
+                    Кариесті емдеу (Пломба)
+                    <span>Жоғары сапалы композитті материал</span>
+                </div>
+                <div class="service-cost">15 000 ₸</div>
+            </div>
+            <div class="price-item">
+                <div class="service-name">
+                    Тісті кәсіби тазалау
+                    <span>Ультрадыбыс + AirFlow</span>
+                </div>
+                <div class="service-cost">18 000 ₸</div>
+            </div>
+            <div class="price-item">
+                <div class="service-name">
+                    Тіс жұлу
+                    <span>Ауырсынусыз, анестезия кіреді</span>
+                </div>
+                <div class="service-cost">10 000 ₸ бастап</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Байланыс -->
+    <section id="contact" class="contact-strip slide-up">
+        <div class="contact-block">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <div>
+                <h4>Біздің мекен-жай</h4>
+                <p>Алматы қ., Сейфуллин д-лы, 450</p>
+            </div>
+        </div>
+        <div class="contact-block">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+                <h4>Жұмыс уақыты</h4>
+                <p>Дс-Жм: 09:00-20:00 | Сб: 10:00-15:00</p>
+            </div>
+        </div>
+        <div class="contact-block">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+                <h4>Эл. пошта</h4>
+                <p>info@dentalclinic.kz</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JS (Анимация және Мобильді мәзір) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Скролл анимациясы (Мобильдіге ыңғайлы болу үшін төменнен жоғары шығады)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.slide-up').forEach(el => observer.observe(el));
+
+            // Мобильді мәзірді басқару
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                // Иконканы ауыстыру (Бургер <-> Х)
+                const icon = menuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Мәзірден сілтемені басқанда терезені жабу
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    menuBtn.querySelector('i').classList.remove('fa-xmark');
+                    menuBtn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
